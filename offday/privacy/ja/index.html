@@ -62,18 +62,18 @@
 </li><li><strong>決済情報</strong>：カード番号などの決済情報はAppleが扱い、運営者もRevenueCatも受け取りません。
 </li><li><strong>委託先</strong>：RevenueCat, Inc.（<a href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>）、Apple Inc.（<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>）。
 </li></ul>
-<h3>3-3. プロモーション・サービス設定（Google Firebase Remote Config）</h3>
+<h3>3-3. プロモーション・サービス設定（OffDayサイトの設定ファイル）</h3>
 <ul><li><strong>目的</strong>：リリース記念プロモーションなど、アプリの更新なしに切り替える必要がある設定（プロモーションを実施中か、その期間など）を受け取ること。
-</li><li><strong>情報の内容</strong>：アプリが設定を要求するとき、Firebaseのアプリインストール識別子、アプリのバージョン、端末とOSの情報、おおよその国・地域（IPアドレスから）がGoogleに送られます。アラーム名、カレンダーの予定、位置情報は送信しません。
-</li><li><strong>同意とオフにする方法</strong>：日本・韓国・米国などでは初期状態でオンです。設定 &gt; プライバシー &gt;「プロモーション・サービス設定を受け取る」をオフにすると、以降は取得しません。<strong>EU・EEA・英国・スイス（および地域を判別できない端末）では、ご利用者が別途同意するまで設定を取得しません。</strong> この同意は利用統計の同意とは別です。同意しなくてもアプリのほかの機能はそのまま使え、同意を撤回すると以降は取得せず、端末に保存した設定も削除します。
-</li><li><strong>委託先</strong>：Google LLC およびその関連会社（Firebase）。
+</li><li><strong>方式と情報</strong>：アプリは運営者のサイト（bubblebrain.dev、GitHub Pagesで提供）から小さな設定ファイル（JSON）を取得します。このとき、リクエストした端末のIPアドレスとアプリ・OSの情報（User-Agentなど一般的なリクエスト情報）が、ホスティング提供者（GitHub）のサーバー記録に残ることがあります。Firebaseのインストール識別子や広告用識別子は使わず、アラーム名、カレンダーの予定、位置情報は送信しません。設定ファイルには、オン・オフ、時刻、識別子、確認の間隔だけが入っており、画面に表示する文言やリンクは含みません。
+</li><li><strong>同意とオフにする方法</strong>：日本・韓国・米国などでは初期状態でオンです。設定 &gt; プライバシー &gt;「プロモーション・サービス設定を受け取る」をオフにすると、以降は取得しません。<strong>EU・EEA・英国・スイス（および地域を判別できない端末）では、ご利用者が別途同意するまで設定ファイルを取得しません。</strong> この同意は利用統計の同意とは別です。同意しなくてもアプリのほかの機能はそのまま使え、同意を撤回すると以降は取得せず、端末に保存した設定も削除します。
+</li><li><strong>委託先</strong>：GitHub, Inc.（GitHub Pagesのホスティング）。ポリシーは <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a> でご覧いただけます。
 </li></ul>
 <h2 id="4-%E3%82%A2%E3%83%97%E3%83%AA%E3%81%8C%E">4. アプリが求める権限</h2>
 <div class="table-wrap"><table><thead><tr><th>権限</th><th>利用目的</th><th>許可しない場合</th></tr></thead><tbody><tr><td>アラーム</td><td>決まった時刻に起床アラームを鳴らす</td><td>システムアラームを使えず、通知としてのみ鳴る場合があります</td></tr><tr><td>通知</td><td>予備の通知、「まもなくアラームが止まります」のお知らせ、前日の夜のお知らせ</td><td>通知が届きません</td></tr><tr><td>カレンダー（読み取り）</td><td>祝日や有給の予定を読み取り、その日のアラームをオフにする</td><td>有給の連携とカレンダーの祝日が動作しません</td></tr></tbody></table></div>
 <p>カレンダーは読み取るだけで、予定の内容は端末の中でのみ使います。権限は、iPhoneの設定からいつでも変更できます。</p>
 <h2 id="5-%E5%A7%94%E8%A8%97%E5%85%88%E3%81%A8%E">5. 委託先と国外への移転</h2>
 <p>運営者はサービスの提供のため、下記の委託先に情報の処理を委託しており、情報が米国などの国外に移転・処理される場合があります。</p>
-<div class="table-wrap"><table><thead><tr><th>委託先</th><th>委託する業務</th><th>対象の情報</th><th>国・時期・方法</th><th>保存期間</th></tr></thead><tbody><tr><td>Google LLC（Firebase）</td><td>利用統計の分析、クラッシュ記録、プロモーション・サービス設定</td><td>3-1、3-3の情報</td><td>米国などGoogleのサーバー所在地／アプリの使用時／ネットワーク経由</td><td>分析イベントはGoogle Analyticsの保持設定（初期2か月、最長14か月）、クラッシュ記録は90日</td></tr><tr><td>RevenueCat, Inc.</td><td>購読状態の管理</td><td>3-2の情報</td><td>米国などRevenueCatのサーバー所在地／購読・復元の利用時／ネットワーク経由</td><td>RevenueCatのプライバシーポリシーに従う期間</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>委託先</th><th>委託する業務</th><th>対象の情報</th><th>国・時期・方法</th><th>保存期間</th></tr></thead><tbody><tr><td>Google LLC（Firebase）</td><td>利用統計の分析、クラッシュ記録</td><td>3-1の情報</td><td>米国などGoogleのサーバー所在地／アプリの使用時／ネットワーク経由</td><td>分析イベントはGoogle Analyticsの保持設定（初期2か月、最長14か月）、クラッシュ記録は90日</td></tr><tr><td>GitHub, Inc.（GitHub Pages）</td><td>プロモーション・サービス設定ファイルの提供</td><td>3-3の情報（IPアドレスなどのリクエスト情報）</td><td>米国などGitHubのサーバー所在地／設定の取得時／ネットワーク経由</td><td>GitHubのポリシーに従う期間</td></tr><tr><td>RevenueCat, Inc.</td><td>購読状態の管理</td><td>3-2の情報</td><td>米国などRevenueCatのサーバー所在地／購読・復元の利用時／ネットワーク経由</td><td>RevenueCatのプライバシーポリシーに従う期間</td></tr></tbody></table></div>
 <p>運営者は、上記のほかにご利用者の情報を第三者に販売したり提供したりしません。ただし、法令に基づき求められる場合を除きます。</p>
 <h2 id="6-%E4%BF%9D%E5%AD%98%E6%9C%9F%E9%96%93">6. 保存期間</h2>
 <ul><li>端末の中に保存された情報：ご利用者がアプリを削除するまで
@@ -111,14 +111,14 @@
 </li><li><strong>開示等のご請求</strong>：保有個人データの利用目的の通知、開示、訂正、削除、利用停止などは、第10項の連絡先で受け付けます。ご本人確認のため、アプリの情報や購入履歴などをお尋ねすることがあります。
 </li></ul>
 <h3>12-2. 外国にある第三者（委託先）への提供について</h3>
-<p>運営者が情報処理を委託するGoogle LLCとRevenueCat, Inc.は、米国などの外国にサーバーを置いています。</p>
+<p>運営者が情報処理を委託するGoogle LLC、RevenueCat, Inc.、GitHub, Inc.は、米国などの外国にサーバーを置いています。</p>
 <ul><li><strong>移転先の国</strong>：米国をはじめ、各委託先のサーバーが所在する国（国は変わることがあります）
 </li><li><strong>当該国の個人情報保護制度</strong>：国ごとの制度は、個人情報保護委員会が公表している外国の制度に関する情報（<a href="https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku">https://www.ppc.go.jp/personalinfo/legal/kaiseihogohou/#gaikoku</a>）をご参照ください。
 </li><li><strong>委託先の講じる措置</strong>：各委託先は、それぞれのプライバシーポリシーと利用規約に基づいて、情報を適切に取り扱います。運営者は、委託する情報を第3項に記載した最小限の範囲に限っています。
 </li></ul>
 <h3>12-3. 外部送信する情報（電気通信事業法の外部送信規律に基づく公表）</h3>
 <p>本アプリは、利用者の端末から次の情報を外部の事業者に送信します。</p>
-<div class="table-wrap"><table><thead><tr><th>送信先</th><th>送信される情報の内容</th><th>利用目的</th></tr></thead><tbody><tr><td>Google LLC（Firebase Remote Config）</td><td>Firebaseのアプリインストール識別子、アプリのバージョン、端末とOSの情報、おおよその国・地域（IPアドレス由来）</td><td>プロモーション・サービス設定の取得</td></tr><tr><td>Google LLC（Firebase Analytics、Crashlytics）</td><td>アプリ内のイベント、設定の区分（国コード・言語・Proの状態など）、端末のモデルとOSのバージョン、アプリのバージョン、アプリインスタンスIDとインストールID、おおよその国・地域（IPアドレス由来）、クラッシュ記録</td><td>利用統計の分析と、不具合の原因調査・改善</td></tr><tr><td>RevenueCat, Inc.</td><td>匿名のユーザーID、購入した商品、購読の状態と期間、取引の識別子、端末とアプリの情報、IPアドレス</td><td>購読状態の管理（購入・復元・更新）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>送信先</th><th>送信される情報の内容</th><th>利用目的</th></tr></thead><tbody><tr><td>GitHub, Inc.（GitHub Pages）</td><td>IPアドレスなどの一般的なリクエスト情報（User-Agentを含む）</td><td>プロモーション・サービス設定ファイルの取得</td></tr><tr><td>Google LLC（Firebase Analytics、Crashlytics）</td><td>アプリ内のイベント、設定の区分（国コード・言語・Proの状態など）、端末のモデルとOSのバージョン、アプリのバージョン、アプリインスタンスIDとインストールID、おおよその国・地域（IPアドレス由来）、クラッシュ記録</td><td>利用統計の分析と、不具合の原因調査・改善</td></tr><tr><td>RevenueCat, Inc.</td><td>匿名のユーザーID、購入した商品、購読の状態と期間、取引の識別子、端末とアプリの情報、IPアドレス</td><td>購読状態の管理（購入・復元・更新）</td></tr></tbody></table></div>
 <ul><li>アラーム名、カレンダーの予定のタイトルや内容、位置情報、連絡先、お名前、メールアドレスは送信しません。
 </li><li><strong>送信の停止（オプトアウト）</strong>：「設定 &gt; プライバシー &gt; 利用統計とエラー記録を送信」をオフにすると、Googleへの送信は停止します。RevenueCatへの送信は購読機能のために必要で、Proの購読・復元を使わなければ行われません。
 </li><li>運営者は、これらの情報を上記の目的以外には使いません。送信先での取扱いについては、各社のポリシー（第3項のリンク）をご確認ください。
