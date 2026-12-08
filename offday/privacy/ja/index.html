@@ -64,7 +64,7 @@
 </li></ul>
 <h3>3-3. プロモーション・サービス設定（OffDayサイトの設定ファイル）</h3>
 <ul><li><strong>目的</strong>：リリース記念プロモーションなど、アプリの更新なしに切り替える必要がある設定（プロモーションを実施中か、その期間など）を受け取ること。
-</li><li><strong>方式と情報</strong>：アプリは運営者のサイト（bubblebrain.dev、GitHub Pagesで提供）から小さな設定ファイル（JSON）を取得します。このとき、リクエストした端末のIPアドレスとアプリ・OSの情報（User-Agentなど一般的なリクエスト情報）が、ホスティング提供者（GitHub）のサーバー記録に残ることがあります。Firebaseのインストール識別子や広告用識別子は使わず、アラーム名、カレンダーの予定、位置情報は送信しません。設定ファイルには、オン・オフ、時刻、識別子、確認の間隔だけが入っており、画面に表示する文言やリンクは含みません。
+</li><li><strong>方式と情報</strong>：アプリは運営者のサイト（bubblebrain.dev、GitHub Pagesで提供）から小さな設定ファイル（JSON）を取得します。このとき、リクエストした端末のIPアドレスとアプリ・OSの情報（User-Agentなど一般的なリクエスト情報）が、ホスティング提供者（GitHub）のサーバー記録に残ることがあります。Firebaseのインストール識別子や広告用識別子は使わず、アラーム名、カレンダーの予定、位置情報は送信しません。設定ファイルには、オン・オフ、時刻、識別子、確認の間隔、アプリの最新バージョン番号だけが入っており、画面に表示する文言やリンクは含みません。
 </li><li><strong>同意とオフにする方法</strong>：日本・韓国・米国などでは初期状態でオンです。設定 &gt; プライバシー &gt;「プロモーション・サービス設定を受け取る」をオフにすると、以降は取得しません。<strong>EU・EEA・英国・スイス（および地域を判別できない端末）では、ご利用者が別途同意するまで設定ファイルを取得しません。</strong> この同意は利用統計の同意とは別です。同意しなくてもアプリのほかの機能はそのまま使え、同意を撤回すると以降は取得せず、端末に保存した設定も削除します。
 </li><li><strong>委託先</strong>：GitHub, Inc.（GitHub Pagesのホスティング）。ポリシーは <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a> でご覧いただけます。
 </li></ul>

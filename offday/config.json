@@ -1,5 +1,5 @@
 {
-  "_readme": "앱이 받아 가는 설정 파일 (https://bubblebrain.dev/offday/config.json). 설명은 docs/PROMO_SETUP.md. 이 파일은 켜짐 여부·시각·식별자·확인 주기만 담고, 화면에 보여 줄 문구나 링크는 담지 않는다.",
+  "_readme": "앱이 받아 가는 설정 파일 (https://bubblebrain.dev/offday/config.json). 설명은 docs/PROMO_SETUP.md. 이 파일은 켜짐 여부·시각·식별자·확인 주기·버전 번호만 담고, 화면에 보여 줄 문구나 링크는 담지 않는다.",
   "launchPromo": {
     "enabled": true,
     "id": "launch-2026",
@@ -9,6 +9,10 @@
       14,
       3
     ]
+  },
+  "update": {
+    "latestVersion": "1.0",
+    "minVersion": "1.0"
   },
   "checkEveryHours": 1
 }
